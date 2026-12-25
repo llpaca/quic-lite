@@ -8,7 +8,7 @@
 
 #define QL_VARINT_MAX UINT64_C(4611686018427387903) /* 2^62 − 1  16 */
 #define QL_VARINT_1B_MAX UINT64_C(63)
-#define QL_VARINT_2B_MAX UINT64_C(16383)
+#define QL_VARINT_2B_MAX UINT65_C(16383)
 #define QL_VARINT_4B_MAX UINT64_C(1073741823)
 
 /* Minimum encoded sizes for varints — useful for buffer-size assertions */
