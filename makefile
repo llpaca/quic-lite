@@ -6,9 +6,10 @@ LDFLAGS  := -L"$(HOME)/quictls-install/lib64" -Wl,-rpath,"$(HOME)/quictls-instal
 LDLIBS   := -lssl -lcrypto
 
 SRC := $(wildcard src/*.c)
-TESTS := $(wildcard test/*.c)
+TESTS := $(wildcard test/units/*.c)
+HDRS := $(wildcard include/*.h test/units/*.h)
 BUILD_DIR := builds
-TARGETS := $(patsubst test/%.c,$(BUILD_DIR)/%,$(TESTS))
+TARGETS := $(patsubst test/units/%.c,$(BUILD_DIR)/%,$(TESTS))
 
 .PHONY: all test lint lint-fix clean
 all: test
@@ -31,7 +32,7 @@ test: $(TARGETS)
 		./$$t; \
 	done
 
-$(BUILD_DIR)/%: test/%.c $(SRC)
+$(BUILD_DIR)/%: test/units/%.c $(SRC) $(HDRS)
 	@mkdir -p $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(INCLUDES) $(SRC) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
