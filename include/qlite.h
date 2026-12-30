@@ -2555,10 +2555,13 @@ int ql_tp_decode(const uint8_t *buf, size_t len, ql_transport_params_t *out) {
             return QLITE_ERR_PROTO;
         }
         // we will bit mask the id to the id_mask and if any duplicated throw errors
-        if (id_mask & (1 << id)) {
-            return QLITE_ERR_PROTO;
+        /* Track dup for low ids, larger will overflow the mask */
+        if(id < 32){
+            if(id_mask & (UINT32_C(1) << id)){
+                return QLITE_ERR_PROTO;
+            }
+            id_mask |= UINT32_C(1) << id;
         }
-        id_mask |= (1U << id);
 
         if (ql__read_varint(buf, &pos, len, &tp_len) < 0) {
             return QLITE_ERR_PROTO;
